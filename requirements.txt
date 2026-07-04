@@ -1,0 +1,8 @@
+# No third-party Python packages required — the demo uses only the standard library.
+# It talks to a local Ollama server (https://ollama.com) over HTTP for embeddings and text generation.
+#
+# Prerequisites (all free, all local):
+#   1. Install Ollama:            https://ollama.com/download
+#   2. Pull a small model:        ollama pull llama3
+#
+# That's it. See README.md → "Run it locally".

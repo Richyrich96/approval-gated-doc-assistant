@@ -1,0 +1,108 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #1a1d23;
+  --muted: #5b6472;
+  --line: #e4e7ec;
+  --accent: #4f46e5;         /* indigo — primary action */
+  --accent-soft: #eef0fe;
+  --warn: #b45309;           /* amber — pending approval */
+  --warn-soft: #fdf3e7;
+  --ok: #15803d;             /* green — sent */
+  --ok-soft: #e9f6ee;
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06);
+  --radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116; --surface: #161b22; --ink: #e6edf3; --muted: #9aa4b2;
+    --line: #262c36; --accent: #818cf8; --accent-soft: #1c2030;
+    --warn: #e0a458; --warn-soft: #2a2113; --ok: #4ade80; --ok-soft: #12241a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.35);
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+
+.app {
+  max-width: 760px; margin: 0 auto; min-height: 100vh;
+  display: flex; flex-direction: column; padding: 0 16px;
+}
+
+/* Top bar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 4px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line); font-size: 20px; box-shadow: var(--shadow);
+}
+.brand-name { font-weight: 650; font-size: 15px; letter-spacing: -.01em; }
+.brand-sub { font-size: 13px; color: var(--muted); }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); white-space: nowrap;
+}
+.pill-ai { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.pill-gate { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+
+/* Chat */
+.chat { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 12px 0 8px; }
+.msg { display: flex; flex-direction: column; gap: 6px; max-width: 88%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.bot { align-self: flex-start; }
+.role { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.bubble {
+  padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow); white-space: pre-wrap;
+}
+.msg.user .bubble { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* Citations */
+.cites { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.cite {
+  font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 3px 8px; font-variant-numeric: tabular-nums;
+}
+.cite b { color: var(--ink); font-weight: 600; }
+
+/* Approval card */
+.approval {
+  border: 1px solid var(--warn); background: var(--surface); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); max-width: 88%; align-self: flex-start;
+}
+.approval-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: var(--warn-soft); color: var(--warn); font-weight: 600; font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.approval-body { padding: 14px; white-space: pre-wrap; font-size: 14px; }
+.approval-actions { display: flex; gap: 10px; padding: 0 14px 14px; }
+.btn {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.btn-approve { background: var(--accent); color: #fff; border-color: transparent; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.approval.sent { border-color: var(--ok); }
+.approval.sent .approval-head { background: var(--ok-soft); color: var(--ok); border-bottom-color: transparent; }
+
+/* Composer */
+.composer { display: flex; gap: 10px; padding: 8px 0 6px; position: sticky; bottom: 0; background: var(--bg); }
+.q {
+  flex: 1; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.send {
+  font: inherit; font-weight: 650; padding: 12px 20px; border-radius: 12px; cursor: pointer;
+  background: var(--accent); color: #fff; border: none;
+}
+.disclaimer { font-size: 12px; color: var(--muted); text-align: center; padding: 4px 0 18px; }
+.disclaimer code { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.thinking { color: var(--muted); font-style: italic; }

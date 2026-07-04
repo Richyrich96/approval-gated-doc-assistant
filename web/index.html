@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Onboarding Assistant — Lumina Coffee Co. (demo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">☕</div>
+        <div>
+          <div class="brand-name">Lumina Coffee Co.</div>
+          <div class="brand-sub">Support &amp; Onboarding Assistant</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill pill-ai">AI over your knowledge base</span>
+        <span class="pill pill-gate">Human-approval gate</span>
+      </div>
+    </header>
+
+    <main class="chat" id="chat" aria-live="polite"><!-- messages injected here --></main>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="q" class="q" type="text" aria-label="Your question"
+             placeholder="Ask about a policy, or say “draft a reply to a customer…”" />
+      <button class="send" type="submit">Ask</button>
+    </form>
+    <p class="disclaimer">
+      Demo with <strong>synthetic data</strong> for a fictional company. Actions are held for
+      human approval; approved sends are written to a local <code>outbox.log</code> — no real email is sent.
+    </p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
